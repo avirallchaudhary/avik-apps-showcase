@@ -1,80 +1,82 @@
 # AVIK Apps Showcase
 
-A data-driven React + TypeScript + Vite Liquid Glass showcase for AVIK applications:
+Liquid Glass showcase website for applications built by AVIK.
 
-- `/` — all applications
-- `/nxoff` — NxOff offline Android AI showcase and official APK
-- `/dhunlo` — Dhunlo Android music app showcase and APK download
-- `/apps/tracci` — TRACCI goal-execution showcase
-- `/apps/ultron` — ULTRON AI interface showcase
-- `/apps/twiggy-genie` — Twiggy Genie MCP product showcase
+Live: https://avik-showcase.vercel.app/
 
-## Run locally
+## Final design
 
-```bash
-npm install
-npm run dev
-```
+- Crystal A logo for AVIK Apps
+- Liquid Glass interface with a dark violet, blue and cyan theme
+- Header: All Apps, Portfolio, GitHub and LinkedIn
+- Footer: AVIK, Portfolio, GitHub and LinkedIn
+- Hero line: Not aesthetic for sure...
 
-## Build
+## Applications
 
-```bash
-npm run build
-```
+- **NxOff** — offline AI for Android, with official APK and GitHub links
+- **DHUNLO** — Liquid Glass music experience, with APK and GitHub links
+- **TRACCI** — goal execution with Goal Tree, direct APK download, web version and GitHub
+- **ULTRON** — AI interface with voice, gesture control and an animated orb
+- **Twiggy Genie** — MCP food-ordering agent with the original Twiggy Genie logo and food visuals
 
-## Deploy on Vercel
-
-1. Push this folder to a GitHub repository.
-2. Import the repository in Vercel.
-3. Keep the detected Vite settings.
-4. Deploy.
-
-`vercel.json` is included so every app route works after refresh and when shared directly.
-
-## NxOff official links
-
-The NxOff page already links to:
-
-- GitHub: https://github.com/avirallchaudhary/NxOff
-- Official v1.0.0 Android arm64 APK: https://github.com/avirallchaudhary/NxOff/releases/download/v1.0.0/NxOff-v1.0.0-android-arm64-qa.apk
-
-To change them later, edit `src/config.ts`.
-
-## Screenshots and logo
-
-The NxOff screenshots and Dhunlo logo are embedded in `src/assets.ts`, so the repository stays self-contained and deploy-ready without separate binary uploads.
-
-## Notes
-
-- Dhunlo is described as an enhanced/rebranded Metrolist fork with GPL-3.0 attribution.
-- The private Dhunlo web app link is intentionally not included.
-
+Every application page includes a Back to home button.
 
 ## Add a future application
 
-Open `src/apps.ts` and add one object to the `apps` array:
+Add one object to `src/apps.ts`. The home card, footer-safe app data and `/apps/<slug>` detail page are generated automatically.
 
 ```ts
 {
-  slug: 'my-new-app',
-  name: 'My New App',
-  category: 'Category · Platform',
-  tagline: 'One clear line.',
+  slug: 'new-app',
+  name: 'New App',
+  category: 'Category',
+  tagline: 'Short tagline.',
   summary: 'Short home-card summary.',
   description: 'Longer detail-page description.',
-  status: 'Live',
-  accent: 'cyan',
-  highlights: [
+  status: 'Current status',
+  accent: 'violet',
+  image: 'https://example.com/screenshot.png',
+  imageAlt: 'New App screenshot',
+  imageStyle: 'wide',
+  stats: [
+    { value: '1.0', label: 'Version' },
+  ],
+  features: [
     { title: 'Feature', text: 'What it does.' },
   ],
   tech: ['React', 'TypeScript'],
-  stats: [
-    { value: 'v1.0.0', label: 'Current release' },
-  ],
   links: [
-    { label: 'Open app', href: 'https://example.com', primary: true },
+    { label: 'Open app', href: 'https://example.com/', primary: true },
+    { label: 'View GitHub', href: 'https://github.com/avirallchaudhary' },
   ],
 }
 ```
 
-The home card, footer link and `/apps/my-new-app` detail page are created automatically. No routing or page component change is needed.
+For a direct APK download, use the release asset URL as a primary link:
+
+```ts
+{ label: 'Download APK', href: 'https://github.com/owner/repo/releases/download/v1.0.0/app.apk', primary: true }
+```
+
+## Development
+
+```bash
+npm install
+npm run dev
+npm run build
+```
+
+## Deployment
+
+- Framework preset: Vite
+- Root directory: `./`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Install command: `npm install`
+
+## Notes
+
+- DHUNLO is an enhanced and rebranded fork based on Metrolist, distributed under GPL-3.0 with upstream attribution preserved.
+- The private Dhunlo web-app link is intentionally not included in this public showcase.
+- Screenshots and the Crystal A logo are embedded in `src/assets.ts` so the repository snapshot remains self-contained.

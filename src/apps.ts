@@ -129,7 +129,8 @@ export const apps: ShowcaseApp[] = [
       { value: 'Web', label: 'Guest version live' },
     ],
     links: [
-      { label: 'Open TRACCI web', href: 'https://tracci.vercel.app/', primary: true },
+      { label: 'Download TRACCI APK', href: 'https://github.com/avirallchaudhary/TRACCI/releases/download/v1.0.0/TRACCI-v1.0.0.apk', primary: true },
+      { label: 'Open TRACCI web', href: 'https://tracci.vercel.app/' },
       { label: 'View GitHub', href: 'https://github.com/avirallchaudhary/TRACCI' },
     ],
   },
@@ -173,7 +174,15 @@ export const apps: ShowcaseApp[] = [
       'Twiggy Genie was built for India AI Open Round 2. It exposes eight exact MCP tools and uses a shared core for the web Genie and external AI clients.',
     status: 'India AI Open Round 2 · Submitted',
     accent: 'amber',
+    image: 'https://twiggy-genie-pink-three.vercel.app/branding/twiggy-genie-logo.gif',
+    imageAlt: 'Original Twiggy Genie logo',
     imageStyle: 'logo',
+    gallery: [
+      { src: 'https://twiggy-genie-pink-three.vercel.app/branding/twiggy-genie-logo.gif', alt: 'Original Twiggy Genie logo' },
+      { src: 'https://twiggy-genie-pink-three.vercel.app/_next/image?url=%2Fimages%2Ffood%2Fsouth-indian.jpg&w=1080&q=75', alt: 'South Indian food from Twiggy Genie' },
+      { src: 'https://twiggy-genie-pink-three.vercel.app/_next/image?url=%2Fimages%2Ffood%2Fnorth-indian.jpg&w=1080&q=75', alt: 'North Indian food from Twiggy Genie' },
+      { src: 'https://twiggy-genie-pink-three.vercel.app/_next/image?url=%2Fimages%2Ffood%2Fchinese.jpg&w=1080&q=75', alt: 'Chinese food from Twiggy Genie' },
+    ],
     highlights: [
       { title: 'Eight MCP tools', text: 'Search, menu, cart, preview, order, tracking and cancellation follow one exact contract.' },
       { title: 'Safety in code', text: 'Allergen, diet, closed-restaurant and confirmation checks run before ordering.' },

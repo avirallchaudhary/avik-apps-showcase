@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LINKS } from './config';
-import { dhunloLogo, nxoffChat, nxoffReady } from './assets';
+import { avikCrystalLogo, dhunloLogo, nxoffChat, nxoffReady } from './assets';
 import { appPath, apps, findApp, type ShowcaseApp } from './apps';
 
 type Route = string;
@@ -26,7 +26,7 @@ function Header({ route }: { route: Route }) {
   return (
     <header className="site-header">
       <a className="brand" href="/" aria-label="AVIK Apps home">
-        <span className="brand-mark">A</span>
+        <img className="brand-logo" src={avikCrystalLogo} alt="AVIK Crystal A logo" />
         <span>AVIK <small>APPS</small></span>
       </a>
       <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
@@ -34,10 +34,9 @@ function Header({ route }: { route: Route }) {
       </button>
       <nav className={open ? 'nav open' : 'nav'}>
         <a className={route === '/' ? 'active' : ''} href="/#apps">All Apps</a>
-        <a className={route === '/nxoff' ? 'active' : ''} href="/nxoff">NxOff</a>
-        <a className={route === '/dhunlo' ? 'active' : ''} href="/dhunlo">Dhunlo</a>
         <a href={LINKS.portfolio} target="_blank" rel="noreferrer">Portfolio</a>
         <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
+        <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
       </nav>
     </header>
   );
@@ -56,11 +55,10 @@ function Footer() {
     <footer>
       <div>
         <strong>AVIK</strong>
-        <p>Bold Actions. Unfiltered Ambitions.</p>
       </div>
       <div className="footer-links">
-        {apps.map((app) => <a key={app.slug} href={appPath(app)}>{app.name}</a>)}
         <a href={LINKS.portfolio} target="_blank" rel="noreferrer">Portfolio</a>
+        <a href={LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
         <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
       </div>
       <p className="copyright">© 2026 Aviral Chaudhary</p>
@@ -110,7 +108,7 @@ function Home() {
       <section className="home-hero">
         <p className="eyebrow">Applications by Aviral Chaudhary</p>
         <h1>Built by AVIK.<br /><em>Ready to explore.</em></h1>
-        <p className="lead">Offline AI, music, goal execution, gesture interfaces and an MCP food-ordering agent — every application in one Liquid Glass showcase.</p>
+        <p className="lead">Not aesthetic for sure...</p>
         <div className="actions centered">
           <a className="button gradient-button" href="#apps">Explore all apps</a>
           <a className="button ghost" href={LINKS.portfolio} target="_blank" rel="noreferrer">View portfolio</a>
@@ -157,13 +155,13 @@ function GenericApp({ app }: { app: ShowcaseApp }) {
 
         <div className="generic-visual reveal visible">
           {activeImage && app.imageStyle === 'phone' && <Phone src={activeImage.src} alt={activeImage.alt} className="hero-phone" />}
-          {activeImage && app.imageStyle !== 'phone' && <img className="generic-wide-image" src={activeImage.src} alt={activeImage.alt} />}
+          {activeImage && app.imageStyle !== 'phone' && <img className={app.slug === 'twiggy-genie' && galleryIndex === 0 ? 'twiggy-logo-image' : 'generic-wide-image'} src={activeImage.src} alt={activeImage.alt} />}
           {!activeImage && <div className="generic-monogram" aria-hidden="true">{app.name.slice(0, 1)}</div>}
           {gallery.length > 1 && (
             <div className="screen-switch generic-switch" role="tablist" aria-label={`${app.name} screenshots`}>
               {gallery.map((item, index) => (
                 <button key={item.src.slice(0, 40)} className={galleryIndex === index ? 'selected' : ''} onClick={() => setGalleryIndex(index)}>
-                  {index === 0 ? 'Goal Tree' : 'Home'}
+                  {app.slug === 'tracci' ? (index === 0 ? 'Goal Tree' : 'Home') : index === 0 ? 'Logo' : `Food ${index}`}
                 </button>
               ))}
             </div>

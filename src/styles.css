@@ -509,3 +509,34 @@ h1 { line-height: 1.08; }
 @media (max-width: 680px) {
   .phone-stage, .generic-visual { padding-bottom: 68px; }
 }
+
+/* Generic app pages must blend into the page background, not form a rectangle */
+.generic-page.accent-mint,
+.generic-page.accent-violet,
+.generic-page.accent-cyan,
+.generic-page.accent-rose,
+.generic-page.accent-amber {
+  background: transparent;
+}
+.generic-page .generic-wide-image,
+.generic-page .phone {
+  border-radius: 34px;
+}
+.twiggy-logo-image {
+  width: min(460px, 88vw);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 56px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 42px 110px rgba(0,0,0,.5);
+}
+
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 15px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.35), 0 0 24px rgba(76,201,240,.18);
+}
