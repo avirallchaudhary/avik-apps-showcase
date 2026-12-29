@@ -69,7 +69,7 @@ function Footer() {
 function Phone({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   return (
     <div className={`phone ${className}`}>
-      <img src={src} alt={alt} />
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
     </div>
   );
 }
@@ -95,7 +95,7 @@ function AppCard({ app }: { app: ShowcaseApp }) {
         <strong>Explore {app.name} →</strong>
       </div>
       {app.image && app.imageStyle === 'phone' && <Phone src={app.image} alt={app.imageAlt || app.name} className="card-phone" />}
-      {app.image && app.imageStyle !== 'phone' && <img className={app.imageStyle === 'wide' ? 'card-wide-image' : 'dhunlo-logo-card'} src={app.image} alt={app.imageAlt || app.name} />}
+      {app.image && app.imageStyle !== 'phone' && <img className={app.imageStyle === 'wide' ? 'card-wide-image' : 'dhunlo-logo-card'} src={app.image} alt={app.imageAlt || app.name} loading="lazy" decoding="async" />}
       {!app.image && <div className="card-monogram" aria-hidden="true">{app.name.slice(0, 1)}</div>}
     </a>
   );

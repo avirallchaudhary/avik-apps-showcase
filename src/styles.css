@@ -540,3 +540,60 @@ h1 { line-height: 1.08; }
   border-radius: 15px;
   box-shadow: 0 10px 28px rgba(0,0,0,.35), 0 0 24px rgba(76,201,240,.18);
 }
+
+/* Mobile readability, non-overlap and performance pass */
+@media (max-width: 680px) {
+  .app::before, .app::after { display: none; }
+  .site-header, footer, .app-card, .feature, .split-section, .release-card, .cta, .faq, .stats {
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    box-shadow: 0 14px 36px rgba(0,0,0,.28);
+  }
+  .reveal { transform: translateY(10px); transition-duration: .28s; }
+  .home-hero { padding: 42px 0 34px; }
+  .home-hero h1 { font-size: clamp(2.45rem, 11.5vw, 3.35rem); line-height: 1.04; }
+  .home-hero .lead { font-size: 1rem; line-height: 1.55; margin: 18px auto 24px; }
+  .eyebrow { font-size: .68rem; letter-spacing: .16em; }
+  .hero-actions { gap: 10px; }
+  .button { min-height: 50px; padding: 13px 20px; font-size: .95rem; }
+  .section { padding: 44px 0; }
+  .section-heading { margin-bottom: 24px; }
+  .section-heading h2, h2 { font-size: clamp(1.9rem, 9vw, 2.55rem); line-height: 1.08; }
+  .app-grid { gap: 16px; }
+  .app-card { min-height: 0; padding: 24px 22px 22px; border-radius: 30px; }
+  .card-copy { max-width: 100%; }
+  .app-card h2 { font-size: clamp(2.15rem, 10vw, 2.8rem); margin: 16px 0 10px; }
+  .app-card p { font-size: .98rem; line-height: 1.55; }
+  .card-status { margin-top: 16px; font-size: .92rem; }
+  .card-copy strong { margin-top: 14px; font-size: .98rem; }
+  .card-phone, .dhunlo-logo-card, .card-wide-image, .card-monogram {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    display: block;
+    margin: 24px 0 0 auto;
+    transform: none;
+  }
+  .card-phone { width: min(230px, 72%); }
+  .dhunlo-logo-card { width: min(250px, 76%); border-radius: 40px; }
+  .card-wide-image { width: 100%; border-radius: 22px; }
+  .card-monogram { width: 132px; height: 132px; font-size: 4rem; }
+  .product-hero { padding: 24px 0 44px; gap: 26px; }
+  .product-hero h1 { font-size: clamp(2.45rem, 11vw, 3.3rem); line-height: 1.05; }
+  .product-hero .lead { font-size: 1rem; line-height: 1.58; }
+  .phone-stage, .logo-stage, .generic-visual { min-height: 0; padding-bottom: 62px; }
+  .hero-phone { width: min(250px, 72vw); }
+  .logo-stage > img, .twiggy-logo-image { width: min(300px, 82vw); border-radius: 42px; }
+  .generic-wide-image { width: 100%; border-radius: 24px; }
+  .generic-monogram { width: min(240px, 72vw); height: min(240px, 72vw); font-size: 5.5rem; }
+  .orbit-one, .orbit-two { display: none; }
+  .stats { gap: 14px; padding: 18px; border-radius: 24px; }
+  .stats strong { font-size: 1.45rem; }
+  .feature { padding: 24px; border-radius: 26px; }
+  .feature h3 { font-size: 1.35rem; margin-top: 24px; }
+  .split-section, .cta, .release-card { padding: 26px 22px; border-radius: 28px; }
+  footer { padding: 26px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
