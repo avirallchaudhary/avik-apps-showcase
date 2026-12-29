@@ -102,12 +102,12 @@ export const apps: ShowcaseApp[] = [
   {
     slug: 'tracci',
     name: 'TRACCI',
-    category: 'Goal execution · Android + Web',
-    tagline: 'Focus. Execute. Unlock.',
+    category: 'Goal execution',
+    tagline: 'Focus. Execute.',
     summary: 'A Goal Tree system that unlocks the next step only when its prerequisites are complete.',
     description:
       'TRACCI turns a large goal into a visible tree of connected steps. Locked goals stay locked until the work before them is actually done.',
-    status: 'Android v1.0.0 · Web live',
+    status: 'Android v1.0.0',
     accent: 'cyan',
     image: tracciTree,
     imageAlt: 'TRACCI Goal Tree screen',

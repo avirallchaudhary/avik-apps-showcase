@@ -498,3 +498,14 @@ a:focus-visible, button:focus-visible {
   .feature h3 { margin-top: 30px; }
   .back-home { top: 82px; }
 }
+
+/* Final frame and heading polish */
+.hero-copy { padding-inline: 4px; }
+h1 { line-height: 1.08; }
+.phone-stage { padding-bottom: 72px; }
+.phone-stage .screen-switch { bottom: 4px; }
+.generic-visual { padding-bottom: 64px; }
+.generic-switch { bottom: 4px; }
+@media (max-width: 680px) {
+  .phone-stage, .generic-visual { padding-bottom: 68px; }
+}
