@@ -167,7 +167,7 @@ export const apps: ShowcaseApp[] = [
     slug: 'twiggy-genie',
     name: 'Twiggy Genie',
     category: 'MCP AI product · Web',
-    tagline: 'Food ordering through an AI agent.',
+    tagline: 'AI food ordering.',
     summary: 'An MCP food-ordering system with safety guardrails, Hinglish support and measured evals.',
     description:
       'Twiggy Genie was built for India AI Open Round 2. It exposes eight exact MCP tools and uses a shared core for the web Genie and external AI clients.',

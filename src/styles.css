@@ -415,3 +415,86 @@ footer {
   .generic-visual { min-height: 540px; }
   .generic-monogram { font-size: 7rem; }
 }
+
+/* Alignment, focus and performance repair */
+:root { --content-width: 1180px; --page-gutter: clamp(18px, 4vw, 48px); }
+html, body { overflow-x: clip; }
+.app { overflow-x: clip; }
+.app::before, .app::after { animation: none; filter: blur(90px); opacity: .24; }
+.site-header, footer {
+  width: min(var(--content-width), calc(100% - (var(--page-gutter) * 2)));
+  margin-inline: auto;
+}
+.site-header { top: 12px; }
+main { width: min(var(--content-width), calc(100% - (var(--page-gutter) * 2))); }
+h1 { font-size: clamp(3rem, 6.2vw, 5.6rem); line-height: 1.02; letter-spacing: -.045em; }
+h2 { font-size: clamp(2rem, 4vw, 3.7rem); line-height: 1.06; }
+.product-hero {
+  grid-template-columns: minmax(0, 1.02fr) minmax(320px, .98fr);
+  gap: clamp(36px, 5vw, 72px);
+  min-height: auto;
+  padding: 44px 0 72px;
+}
+.hero-copy, .phone-stage, .logo-stage, .generic-visual { min-width: 0; }
+.phone-stage, .logo-stage, .generic-visual { min-height: 560px; }
+.hero-phone { width: min(300px, 76vw); transform: none; }
+.logo-stage > img { width: min(460px, 88vw); }
+.generic-wide-image { width: min(560px, 100%); transform: none; }
+.orbit-one { width: 440px; height: 440px; }
+.orbit-two { width: 560px; height: 560px; }
+.screen-switch { bottom: -8px; }
+.now-playing { bottom: 18px; }
+.section { padding: 72px 0; }
+.feature { min-height: 220px; }
+.feature h3 { margin-top: 38px; }
+.split-section { margin-bottom: 72px; }
+.cta { margin-bottom: 80px; }
+
+.app-card { min-height: 470px; }
+.card-copy { max-width: min(340px, 58%); }
+.app-card h2 { font-size: clamp(2.7rem, 4.6vw, 4.4rem); }
+.card-phone { right: 28px; bottom: -118px; width: min(220px, 38%); transform: rotate(3deg); }
+.dhunlo-logo-card { right: 24px; bottom: 24px; width: min(300px, 42%); transform: none; border-radius: 54px; }
+.card-wide-image { right: 24px; bottom: 28px; width: min(420px, 52%); transform: none; }
+.card-monogram { right: 34px; bottom: 34px; width: 160px; height: 160px; font-size: 5rem; }
+.app-card:nth-child(5) .card-copy { max-width: 560px; }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #4cc9f0;
+  outline-offset: 4px;
+}
+.app-card, .feature, .split-section, .release-card, .cta, .tech-list li, .faq, .stats {
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+}
+.reveal { transition-duration: .45s; }
+
+@media (max-width: 980px) {
+  .product-hero { grid-template-columns: 1fr; }
+  .hero-copy { max-width: 760px; }
+  .phone-stage, .logo-stage, .generic-visual { min-height: 540px; }
+  .card-copy { max-width: min(360px, 62%); }
+}
+@media (max-width: 680px) {
+  :root { --page-gutter: 16px; }
+  .site-header { top: 8px; }
+  h1 { font-size: clamp(2.75rem, 13vw, 4.2rem); line-height: 1.04; }
+  h2 { font-size: clamp(2rem, 10vw, 3rem); }
+  .home-hero { padding: 58px 0 42px; }
+  .app-card { min-height: 500px; padding: 26px; }
+  .card-copy { max-width: 100%; }
+  .card-phone { right: 18px; bottom: -132px; width: 185px; }
+  .dhunlo-logo-card { right: 18px; bottom: 18px; width: 220px; border-radius: 42px; }
+  .card-wide-image { right: 18px; bottom: 22px; width: calc(100% - 36px); }
+  .card-monogram { right: 22px; bottom: 22px; width: 128px; height: 128px; font-size: 4rem; }
+  .product-hero { padding: 30px 0 58px; gap: 34px; }
+  .phone-stage, .logo-stage, .generic-visual { min-height: 500px; }
+  .hero-phone { width: min(275px, 76vw); }
+  .logo-stage > img { width: min(390px, 90vw); }
+  .generic-monogram { width: min(300px, 78vw); height: min(300px, 78vw); font-size: 6.5rem; }
+  .stats { padding: 20px; }
+  .section { padding: 58px 0; }
+  .feature { min-height: auto; }
+  .feature h3 { margin-top: 30px; }
+  .back-home { top: 82px; }
+}
