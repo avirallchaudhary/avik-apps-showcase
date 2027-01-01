@@ -597,3 +597,22 @@ h1 { line-height: 1.08; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Mobile lag repair: same layout/content, cheaper painting while scrolling */
+@media (max-width: 680px), (pointer: coarse) {
+  .site-header, footer, .app-card, .feature, .split-section, .release-card, .cta, .faq, .stats, .tech-list li, .nav, .back-home, .screen-switch, .generic-switch, .now-playing {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .app-card, .feature, .split-section, .release-card, .cta, .faq, .stats {
+    box-shadow: 0 10px 24px rgba(0,0,0,.24);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+  }
+  .phone, .hero-phone, .card-phone, .dhunlo-logo-card, .card-wide-image, .generic-wide-image, .logo-stage > img, .twiggy-logo-image {
+    box-shadow: 0 16px 38px rgba(0,0,0,.34);
+  }
+  .glow, .orbit-one, .orbit-two { display: none; }
+  .equalizer i { animation: none; }
+  .reveal { transform: none; transition: opacity .18s ease; }
+}
